@@ -25,7 +25,13 @@ def main():
             
         # sceen.fill works because screen is set to a Surface type earlier    
         screen.fill("black")
+
+        # draws the player on the screen
         player.draw(screen)
+
+        player.update(dt)
+
+        # flip at the end because you want to draw everything before you 'flip'
         pygame.display.flip()
 
         # .tick() will run even if it's assigne to a variable
