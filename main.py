@@ -3,6 +3,7 @@
 # throughout this file
 import pygame
 from constants import *
+from player import Player
 
 def main():
     # initializes pygame, tells computer to prepare peripherals for game
@@ -14,6 +15,8 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
+
     while True:
         # enables close button
         for event in pygame.event.get():
@@ -21,7 +24,8 @@ def main():
                 return
             
         # sceen.fill works because screen is set to a Surface type earlier    
-        screen.fill(("black"))
+        screen.fill("black")
+        player.draw(screen)
         pygame.display.flip()
 
         # .tick() will run even if it's assigne to a variable
