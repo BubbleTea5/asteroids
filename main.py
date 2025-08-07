@@ -5,16 +5,27 @@ import pygame
 from constants import *
 
 def main():
+    # initializes pygame, tells computer to prepare peripherals for game
     pygame.init()
+    # turns the screen into a Surface type (screen.Surface)
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # creates clock object
+    clock = pygame.time.Clock()
+    dt = 0
+
     while True:
+        # enables close button
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
             
+        # sceen.fill works because screen is set to a Surface type earlier    
         screen.fill(("black"))
         pygame.display.flip()
+
+        # .tick() will run even if it's assigne to a variable
+        dt = clock.tick(60) / 1000
 
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
