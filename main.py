@@ -15,6 +15,13 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    # creating the groups "updatable" and "drawable"
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # assigning groups to the "Player" class, this step has to come after the groups are created
+    Player.containers = (updatable, drawable)
+
     player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
 
     while True:
@@ -27,9 +34,10 @@ def main():
         screen.fill("black")
 
         # draws the player on the screen
-        player.draw(screen)
+        for object in drawable:
+            object.draw(screen)
 
-        player.update(dt)
+        updatable.update(dt)
 
         # flip at the end because you want to draw everything before you 'flip'
         pygame.display.flip()
