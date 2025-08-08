@@ -4,6 +4,8 @@
 import pygame
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     # initializes pygame, tells computer to prepare peripherals for game
@@ -15,15 +17,20 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
-    # creating the groups "updatable" and "drawable"
+    # creating the groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
-    # assigning groups to the "Player" class, this step has to come after the groups are created
+    # assigning groups to the each class, this step has to come after the groups are created
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
     player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
+    asteroid_field = AsteroidField()
 
+    # game loop starts, everything before is initialisation code
     while True:
         # enables close button
         for event in pygame.event.get():
