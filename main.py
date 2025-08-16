@@ -51,7 +51,10 @@ def main():
             if asteroid.collisions(player):
                 print("Game over!")
                 sys.exit()
-
+            for shot in shots:
+                if shot.collisions(asteroid):
+                    shot.kill()
+                    asteroid.split()
 
         # flip at the end because you want to draw everything before you 'flip'
         pygame.display.flip()
