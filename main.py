@@ -1,11 +1,10 @@
-# this allows us to use code from
-# the open-source pygame library
-# throughout this file
+import sys
 import pygame
 from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     # initializes pygame, tells computer to prepare peripherals for game
@@ -21,10 +20,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # assigning groups to the each class, this step has to come after the groups are created
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
+    Shot.containers = (updatable, drawable, shots)
     AsteroidField.containers = (updatable)
 
     player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
@@ -45,6 +46,12 @@ def main():
             object.draw(screen)
 
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collisions(player):
+                print("Game over!")
+                sys.exit()
+
 
         # flip at the end because you want to draw everything before you 'flip'
         pygame.display.flip()
